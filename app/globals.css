@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ *
+ *  THEME — "Hyrule Terminal": a restrained Zelda-inspired system.
+ *  Deep warm-forest base (NOT pitch black, NOT neon), a single Zelda
+ *  gold accent, and warm parchment ink. Pixel art pops against the
+ *  dark woodland, and the gold carries every call-to-action.
+ * ------------------------------------------------------------------ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-press: var(--font-press); /* Press Start 2P — arcade display */
+  --font-terminal: var(--font-terminal); /* VT323 — DB console */
+  --font-heading: var(--font-press);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Sharp pixel corners everywhere. 8-bit has no border-radius. */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
+
+/*
+ * Single dark theme. Values live in both :root and .dark so the page is dark
+ * even before hydration, while the `.dark` class on <html> still activates the
+ * 8bitcn components' `dark:` variants (their pixel borders read from --ring).
+ */
+:root,
+.dark {
+  --background: oklch(0.221 0.025 156); /* deep pine dusk */
+  --foreground: oklch(0.931 0.018 92); /* warm parchment */
+
+  --card: oklch(0.262 0.028 154);
+  --card-foreground: oklch(0.931 0.018 92);
+  --popover: oklch(0.25 0.028 154);
+  --popover-foreground: oklch(0.931 0.018 92);
+
+  --primary: oklch(0.802 0.132 85); /* Zelda gold */
+  --primary-foreground: oklch(0.24 0.03 152); /* forest ink on gold */
+
+  --secondary: oklch(0.332 0.04 150); /* mid forest */
+  --secondary-foreground: oklch(0.945 0.018 92);
+
+  --muted: oklch(0.3 0.022 154);
+  --muted-foreground: oklch(0.75 0.03 98); /* passes AA on bg + card */
+
+  --accent: oklch(0.38 0.055 150); /* hover moss */
+  --accent-foreground: oklch(0.95 0.018 92);
+
+  --destructive: oklch(0.605 0.19 28); /* muted brick red */
+
+  --border: oklch(0.4 0.048 150);
+  --input: oklch(0.44 0.05 150);
+  --ring: oklch(0.802 0.132 85); /* gold — focus rings + pixel borders */
+
+  --chart-1: oklch(0.802 0.132 85); /* gold */
+  --chart-2: oklch(0.64 0.13 150); /* leaf green */
+  --chart-3: oklch(0.6 0.1 210); /* sky blue */
+  --chart-4: oklch(0.68 0.16 42); /* ember */
+  --chart-5: oklch(0.7 0.1 300); /* amethyst */
+
+  --radius: 0px;
+
+  --sidebar: oklch(0.24 0.028 154);
+  --sidebar-foreground: oklch(0.931 0.018 92);
+  --sidebar-primary: oklch(0.802 0.132 85);
+  --sidebar-primary-foreground: oklch(0.24 0.03 152);
+  --sidebar-accent: oklch(0.38 0.055 150);
+  --sidebar-accent-foreground: oklch(0.95 0.018 92);
+  --sidebar-border: oklch(0.4 0.048 150);
+  --sidebar-ring: oklch(0.802 0.132 85);
+
+  /* Strong custom easings (Emil): the built-ins are too weak. */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Semantic z-scale — never arbitrary 9999s. */
+  --z-sticky: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Faint woodland vignette so the dark never reads as flat black. */
+    background-image:
+      radial-gradient(
+        120% 80% at 50% -10%,
+        oklch(0.29 0.04 156 / 0.7),
+        transparent 60%
+      ),
+      radial-gradient(
+        100% 60% at 50% 110%,
+        oklch(0.18 0.02 156 / 0.8),
+        transparent 55%
+      );
+    background-attachment: fixed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Sprite engine + pixel helpers
+ * ------------------------------------------------------------------ */
+
+/* One keyframe drives every sprite: -100% == the strip's own full width,
+ * so a single rule works for any frame count or scale (see Sprite.tsx). */
+@keyframes spritePlay {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.pixelated,
+img.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Gentle idle bob for floating scenery (islands, props). */
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.anim-float {
+  animation: floatY 6s var(--ease-in-out-quint) infinite;
+}
+
+/* Automation connector — a pulse of light travelling down the wire. */
+@keyframes flowDown {
+  from {
+    transform: translateY(-140%);
+  }
+  to {
+    transform: translateY(440%);
+  }
+}
+.flow-pulse {
+  animation: flowDown 1.6s linear infinite;
+}
+
+/* Terminal caret. */
+@keyframes caretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret-blink {
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+/* Fanged cave-mouth edges — crisp bone triangles via a conic mask, tiled.
+   .teeth-top hangs stalactite fangs downward; .teeth-bottom points them up. */
+.teeth-top,
+.teeth-bottom {
+  --tooth: 15px;
+  background: linear-gradient(
+    oklch(0.92 0.02 90),
+    oklch(0.78 0.035 82)
+  );
+}
+.teeth-top {
+  -webkit-mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 0 /
+    var(--tooth) 100% repeat-x;
+  mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 0 /
+    var(--tooth) 100% repeat-x;
+}
+.teeth-bottom {
+  -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 /
+    var(--tooth) 100% repeat-x;
+  mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / var(--tooth)
+    100% repeat-x;
+}
+
+/* CRT scanline wash for retro panels. */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    oklch(0 0 0 / 0.16) 0px,
+    oklch(0 0 0 / 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Reduced motion: freeze looping decoration, keep content visible. */
+@media (prefers-reduced-motion: reduce) {
+  .sprite-play,
+  .anim-float,
+  .caret-blink,
+  .flow-pulse {
+    animation: none !important;
+  }
+  .caret-blink {
+    opacity: 1;
+  }
+}

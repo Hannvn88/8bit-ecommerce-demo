@@ -1,0 +1,17 @@
+/* Press Start 2P is loaded once via next/font in app/layout.tsx and exposed as
+   --font-press, so no render-blocking external @import here. */
+.retro {
+  font-family:
+    var(--font-press),
+    "Press Start 2P",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
